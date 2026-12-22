@@ -1,5 +1,6 @@
 package dev.mesa.batchrenderer.client;
 
+import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -63,8 +64,8 @@ public class Test extends Screen {
     }
 
     @Override
-    public void extractRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+    public void extractRenderState(final GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
 
         currentScrollX += (targetScrollX - currentScrollX) * SCROLL_SMOOTHING;
         if (Math.abs(targetScrollX - currentScrollX) < 0.05f) currentScrollX = targetScrollX;

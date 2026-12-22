@@ -3,8 +3,7 @@
   "package": "dev.mesa.batchrenderer.client.mixin",
   "compatibilityLevel": "JAVA_25",
   "client": [
-    "GuiRendererMixin",
-    "RenderPipelinesAccessor"
+    "GuiRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

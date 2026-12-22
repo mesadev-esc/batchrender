@@ -1,11 +1,11 @@
 package dev.mesa.batchrenderer.client;
 
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.renderpearl.api.buffers.GpuBuffer;
 import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.renderpearl.api.commands.RenderPass;
 import com.mojang.renderpearl.api.commands.CommandEncoder;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
 import net.minecraft.client.renderer.Projection;
 import net.minecraft.client.renderer.ProjectionMatrixBuffer;
@@ -488,8 +488,15 @@ public class BRender {
             indices.requestIndexCount(indexCount);
             indices.resizeToRequestedIndexCount();
             GpuBuffer indexBuffer = indices.getBuffer(indexCount);
-            try (RenderPass pass = encoder.createRenderPass(() -> "Batchrenderer batch", target.getColorTextureView(), Optional.empty())) {
-                pass.setPipeline(RenderSystem.getCompiledPipeline(pipeline));
+            try (RenderPass pass = encoder.createRenderPass(
+                    () -> "Batchrenderer batch",
+                    Batchrenderer.RENDER_LAYOUT,
+                    target.getColorTextureView()
+            )) {
+                pass.setPipeline(RenderSystem.getCompiledPipeline(
+                        pipeline,
+                        Batchrenderer.RENDER_LAYOUT.subpass(0)
+                ));
                 pass.setUniform("Projection", projection);
                 pass.setUniform("DynamicTransforms", transform);
                 if (view != null) pass.setUniform("Sampler0", view, sampler);
